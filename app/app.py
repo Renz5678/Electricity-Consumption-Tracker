@@ -6,7 +6,7 @@ import mysql.connector as connector
 conn = connector.connect (
     host="localhost",
     user="root",
-    password="cookieboy1202",
+    password="",
     database="new_db"
 )
 
