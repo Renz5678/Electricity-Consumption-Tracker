@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="icon" type="image/svg+xml" 
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="black"><path d="M13.07 26.29C14.03 27.46 16.48 31.82 17 34h14c.52-2.18 2.96-6.54 3.93-7.71A13.9 13.9 0 0038 19.27 14 14 0 0024 4a14 14 0 00-13.91 15.27c.3 2.57 1.33 5 2.98 7.02zM25 12l-6 9h4v6l6-9h-4V12z"/><path d="M17 36h14v2H17zM17 40h14v2a2 2 0 01-2 2H19a2 2 0 01-2-2v-2z"/></svg>'>
+
+    <title>Electricity Consumption Tracker</title>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="icon-container">
+            <svg class="icon" width="256px" height="256px" viewBox="0 0 48.00 48.00" fill="none" 
+            xmlns="http://www.w3.org/2000/svg" stroke="#D9E9CF" stroke-width="0.00048000000000000007">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" 
+            stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" 
+                d="M13.0699 26.2851C14.0324 27.4611 16.4803 31.8176 17 34H31C31.5198 31.8193 33.9648 27.4628 34.9273 
+                26.2885C36.5762 24.2717 37.6099 21.8396 37.9094 19.2725C38.209 16.7053 37.7621 14.1074 36.6204 11.7782C35.4787 
+                9.44891 33.6885 7.48299 31.4561 6.10687C29.2237 4.73075 26.6398 4.00041 24.0022 4C21.3646 3.99959 18.7806 
+                4.72911 16.5477 6.10453C14.3149 7.47995 12.524 9.44531 11.3816 11.7742C10.2391 14.1031 9.79137 16.7008 
+                10.0901 19.2681C10.3888 21.8354 11.4217 24.2678 13.0699 26.2851ZM25 12L19 21H23L23 27L29 18H25V12Z" 
+                fill="#D9E9CF"></path> <path d="M17 36H31V38H17V36Z" fill="#D9E9CF"></path> <path d="M17 40H31V42C31 
+                43.1046 30.1046 44 29 44H19C17.8954 44 17 43.1046 17 42V40Z" fill="#D9E9CF"></path> </g></svg>
+        </div>
+
+        <div class="name">
+            <h2>Electricity Consumption Tracker</h2>
+        </div>
+
+        <div class="choices">
+            <div class="home">
+                Home
+            </div>
+
+            <div class="history">
+                <a href="records.html">Records</a>
+            </div>
+
+            <div class="averages">
+                Consumption Averages
+            </div>
+
+            <div class="about">
+                About
+            </div>
+        </div>
+
+        <div class="footnote">
+            renz :)
+        </div>
+    </nav>
+
+        <div class="home-container-wrapper">
+            <div class="home-container">
+                <div class="dashboard-title">
+                    Compute consuption
+                </div>
+                
+                <div class="button-container" id="button-container">
+                    <button class="real-time-button" onclick="showDirectConversion()">Direct Input Conversion</button>
+                    <button class="device-button" onclick="showDeviceConversion()">Device List Conversion</button>
+                </div>
+
+                <div class="real-time-conversion hide" id="real-time">
+                    <h2>Input device wattage and hours of use</h2>
+                    <svg class="back" id="direct-back" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12.9998 8L6 14L12.9998 21" stroke="#21421e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 14H28.9938C35.8768 14 41.7221 19.6204 41.9904 26.5C42.2739 33.7696 36.2671 40 28.9938 40H11.9984" stroke="#21421e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+
+                    <div class="input-container">
+                        <h3>Device Wattage</h3>
+                        <input class="input" type="text" autocomplete="off" placeholder="Device Wattage" id="wattage">
+                        <br>
+                        <h3>Number of hours used</h3>
+                        <input class="input" type="text" autocomplete="off" placeholder="Number of Hours Used" id="direct-hours">
+                        <button class="convert-btn" onclick="directCompute()">Convert</button>
+                    </div>
+
+                    <div class="results-container">
+                        <h3>Result:</h3>
+                        <div class="results" id="direct-results" ></div>
+                    </div>
+                </div>
+
+                <div class="device-conversion hide" id="device-container">
+                    <h2>Choose from categories of device</h2>
+                    <svg class="back" id="device-back" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M12.9998 8L6 14L12.9998 21" stroke="#21421e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M6 14H28.9938C35.8768 14 41.7221 19.6204 41.9904 26.5C42.2739 33.7696 36.2671 40 28.9938 40H11.9984" stroke="#21421e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                    <div class="input-container">
+                        <h3>Type of Device</h3>
+                        <select class="selection" name="devices" id="selection"></select>
+                        <br>
+                        <h3>Number of hours used</h3>
+                        <input class="input" type="text" placeholder="Number of Hours Used" id="device-hours">
+                        <button class="convert-btn" onclick="deviceCompute()">Convert</button>
+                    </div>
+
+                    <div class="results-container">
+                        <h3>Result:</h3>
+                        <div class="results" id="device-results"></div>
+                        <button class="add-to-record" id="device-addBtn" onclick="showAddDeviceForm()">Add to Records</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="add-to-record-modal hide" id="add-modal">
+            <div class="add-form">
+                <svg viewBox="0 0 24 24" id="close-form" class="close-form" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g id="Edit / Close_Square"> <path id="Vector" d="M9 9L11.9999 11.9999M11.9999 11.9999L14.9999 14.9999M11.9999 11.9999L9 14.9999M11.9999 11.9999L14.9999 9M4 16.8002V7.2002C4 6.08009 4 5.51962 4.21799 5.0918C4.40973 4.71547 4.71547 4.40973 5.0918 4.21799C5.51962 4 6.08009 4 7.2002 4H16.8002C17.9203 4 18.4801 4 18.9079 4.21799C19.2842 4.40973 19.5905 4.71547 19.7822 5.0918C20.0002 5.51962 20.0002 6.07967 20.0002 7.19978V16.7998C20.0002 17.9199 20.0002 18.48 19.7822 18.9078C19.5905 19.2841 19.2842 19.5905 18.9079 19.7822C18.4805 20 17.9215 20 16.8036 20H7.19691C6.07899 20 5.5192 20 5.0918 19.7822C4.71547 19.5905 4.40973 19.2842 4.21799 18.9079C4 18.4801 4 17.9203 4 16.8002Z" stroke="#21421e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g> </g></svg>
+                <div class="add-header">Add Device</div>
+                <h2>Device Name:</h2>
+                <input class="addInput" type="text" id="device-name" placeholder="Enter device name here">
+                
+                <h2>Device Type:</h2>
+                <select class="addInput" name="device-type" id="device-type">
+
+                </select>
+
+                <h2>Wattage:</h2>
+                <input class="addInput" type="text" id="deviceWatt" placeholder="Wattage">
+
+                <h2>Hours Used:</h2>
+                <input class="addInput" type="text" id="hoursUsed" placeholder="Hours used">
+                <button id="add-to-db" class="add-to-db" onclick="addToDB()">Add</button>
+            </div>
+        </div>
+</body>
+<script src="/static/script.js">
+</script>
+</html>
